@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: http://localhost:* http://127.0.0.1:* http://[::1]:*; connect-src 'none'; object-src 'none'; base-uri 'none';">
+    <title>Pixel Memory Desktop</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="renderer.js"></script>
+</head>
+<body>
+    <header><h1>Pixel Memory</h1><p>Desktop client</p></header>
+    <main>
+        <p id="message" role="status" aria-live="polite"></p>
+        <section id="login-section">
+            <h2>Sign in</h2>
+            <form id="login-form">
+                <label>Server URL <input id="server" type="url" value="http://127.0.0.1:8000" required></label>
+                <small>Use HTTPS for remote servers. HTTP is allowed only on localhost.</small>
+                <label>Email <input id="email" type="email" autocomplete="username" required></label>
+                <label>Password <input id="password" type="password" autocomplete="current-password" required></label>
+                <button type="submit">Sign in</button>
+            </form>
+        </section>
+        <section id="account-section" hidden>
+            <div class="row"><h2 id="welcome"></h2><button id="logout" type="button">Sign out</button></div>
+            <div class="panels">
+                <section>
+                    <h3>Play a deck</h3>
+                    <label>Deck <select id="decks"></select></label>
+                    <button id="play" type="button">Start game</button>
+                </section>
+                <section>
+                    <div class="row"><h3>Recent saved games</h3><button id="refresh" type="button">Refresh</button></div>
+                    <div id="history"></div>
+                </section>
+            </div>
+            <section id="game-section" hidden>
+                <div class="row"><h3 id="game-title"></h3><button id="reset" type="button">Restart</button></div>
+                <p id="game-stats" aria-live="polite"></p>
+                <div id="board" class="board"></div>
+                <button id="save" type="button" hidden>Save score</button>
+            </section>
+        </section>
+    </main>
+</body>
+</html>

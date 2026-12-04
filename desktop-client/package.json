@@ -1,0 +1,14 @@
+{
+  "name": "pixel-memory-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Standalone Pixel Memory desktop client",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests\\*.test.cjs"
+  },
+  "devDependencies": {
+    "electron": "^45.6.0"
+  }
+}
