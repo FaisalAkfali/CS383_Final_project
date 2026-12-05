@@ -17,7 +17,9 @@ class ExampleTest extends TestCase
             ->assertSee(route('player.play'))
             ->assertSee(route('login'))
             ->assertSee(route('register'))
-            ->assertSee('Play as guest');
+            ->assertSee('Play as guest')
+            ->assertSee('How to play')
+            ->assertSee('Game modes');
     }
 
     public function test_signed_in_home_page_links_to_the_game_and_dashboard(): void

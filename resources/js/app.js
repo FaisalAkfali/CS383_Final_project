@@ -9,7 +9,8 @@ Alpine.start();
 
 document.querySelectorAll('[data-game-chart]').forEach((canvas) => {
     const pixelTheme = canvas.hasAttribute('data-pixel-theme');
-    new Chart(canvas, {
+    const font = { family: getComputedStyle(canvas).fontFamily };
+    const chart = new Chart(canvas, {
         type: 'bar',
         data: {
             labels: JSON.parse(canvas.dataset.labels),
@@ -21,11 +22,16 @@ document.querySelectorAll('[data-game-chart]').forEach((canvas) => {
         },
         options: {
             responsive: true,
-            plugins: { legend: { labels: { color: pixelTheme ? '#b8ffd0' : '#666' } } },
+            font,
+            plugins: {
+                legend: { labels: { font, color: pixelTheme ? '#b8ffd0' : '#666' } },
+                tooltip: { titleFont: font, bodyFont: font, footerFont: font },
+            },
             scales: {
-                x: { ticks: { color: pixelTheme ? '#b8ffd0' : '#666' }, grid: { color: pixelTheme ? '#26352b' : 'rgba(0, 0, 0, 0.1)' } },
-                y: { beginAtZero: true, ticks: { precision: 0, color: pixelTheme ? '#b8ffd0' : '#666' }, grid: { color: pixelTheme ? '#26352b' : 'rgba(0, 0, 0, 0.1)' } },
+                x: { ticks: { font, color: pixelTheme ? '#b8ffd0' : '#666' }, grid: { color: pixelTheme ? '#26352b' : 'rgba(0, 0, 0, 0.1)' } },
+                y: { beginAtZero: true, ticks: { font, precision: 0, color: pixelTheme ? '#b8ffd0' : '#666' }, grid: { color: pixelTheme ? '#26352b' : 'rgba(0, 0, 0, 0.1)' } },
             },
         },
     });
+    document.fonts.ready.then(() => chart.update());
 });

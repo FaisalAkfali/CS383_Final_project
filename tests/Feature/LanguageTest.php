@@ -17,7 +17,9 @@ class LanguageTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('lang="ar" dir="rtl"', false)
-            ->assertSee('طابق البطاقات وتجاوز أفضل نتيجة حققتها.');
+            ->assertSee('طابق البطاقات وتجاوز أفضل نتيجة حققتها.')
+            ->assertSee('طريقة اللعب')
+            ->assertSee('أنماط اللعب');
 
         $this->get(route('login'))
             ->assertOk()

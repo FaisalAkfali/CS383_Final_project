@@ -12,7 +12,7 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['"Arabic Pixel"', '"Pixelify Sans"', ...defaultTheme.fontFamily.sans],
             },
         },
     },

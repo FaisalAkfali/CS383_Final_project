@@ -221,7 +221,7 @@ function runOpeningPeek(durationMs) {
 function updateMemoryGridLayout() {
     if (!gameContainer) return;
     if (!currentCards.length) return;
-    const cols = window.innerWidth < 600 ? 2 : 4;
+    const cols = 4;
     const rows = Math.ceil(currentCards.length / cols);
     gameContainer.style.setProperty('--grid-cols', String(cols));
     gameContainer.style.setProperty('--grid-rows', String(rows));
@@ -520,6 +520,28 @@ document.addEventListener("DOMContentLoaded", function() {
     moveCounterSpan = document.getElementById("moveCounter");
     totalPairsSpan = document.getElementById("totalPairs");
     statusMsgDiv = document.getElementById("statusMessage");
+
+    const gameNav = document.getElementById("gameNav");
+    const gameNavToggle = document.getElementById("gameNavToggle");
+    function closeGameNav() {
+        gameNav.classList.remove("is-open");
+        gameNavToggle.setAttribute("aria-expanded", "false");
+    }
+    gameNavToggle.addEventListener("click", function() {
+        const isOpen = gameNav.classList.toggle("is-open");
+        gameNavToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    document.addEventListener("click", function(event) {
+        if (!gameNav.contains(event.target) && !gameNavToggle.contains(event.target)) {
+            closeGameNav();
+        }
+    });
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape" && gameNav.classList.contains("is-open")) {
+            closeGameNav();
+            gameNavToggle.focus();
+        }
+    });
     
     if (totalPairsSpan) {
         totalPairsSpan.textContent = totalPairs;
@@ -527,6 +549,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     let gridLayoutResizeTimer;
     window.addEventListener("resize", function() {
+        if (window.innerWidth > 767) closeGameNav();
         clearTimeout(gridLayoutResizeTimer);
         gridLayoutResizeTimer = setTimeout(updateMemoryGridLayout, 120);
     });

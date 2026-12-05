@@ -8,7 +8,7 @@
 <section class="pixel-dashboard-report">
     <h2 class="pixel-dashboard-report-title">{{ __('Saved games over the last seven days') }}</h2>
     <canvas data-game-chart data-pixel-theme data-labels="{{ json_encode($dailyLabels) }}" data-values="{{ json_encode($dailyValues) }}" data-dataset-label="{{ __('Saved games') }}" role="img" aria-label="{{ __('Bar chart showing saved games over the last seven days') }}"></canvas>
-    <div class="overflow-x-auto">
+    <div class="overflow-x-auto" role="region" aria-label="{{ __('Daily game counts') }}" tabindex="0">
         <table class="pixel-dashboard-table">
             <caption>{{ __('Daily game counts') }}</caption>
             <thead><tr><th scope="col">{{ __('Date') }}</th><th scope="col">{{ __('Saved games') }}</th></tr></thead>

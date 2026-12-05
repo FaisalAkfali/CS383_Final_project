@@ -26,6 +26,32 @@ class AdminManagementTest extends TestCase
         $this->actingAs($player)->post(route('admin.users.store'), [])->assertForbidden();
     }
 
+    public function test_admin_delete_confirmations_reference_the_selected_records(): void
+    {
+        $admin = $this->admin();
+        $player = User::factory()->create();
+        $deck = $this->deck($admin);
+        $card = $deck->cards()->create(['label' => 'Ace', 'pair_id' => 1, 'image_path' => 'game/card.png']);
+
+        $this->actingAs($admin)->get(route('admin.users.index'))
+            ->assertOk()
+            ->assertSee('Delete this user?')
+            ->assertSee('data-delete-action="'.route('admin.users.destroy', $player).'"', false)
+            ->assertSee('role="dialog"', false);
+
+        $this->actingAs($admin)->get(route('admin.decks.index'))
+            ->assertOk()
+            ->assertSee('Delete this deck?')
+            ->assertSee('data-delete-action="'.route('admin.decks.destroy', $deck).'"', false)
+            ->assertSee('role="dialog"', false);
+
+        $this->actingAs($admin)->get(route('admin.decks.cards.index', $deck))
+            ->assertOk()
+            ->assertSee('Delete this card pair?')
+            ->assertSee('data-delete-action="'.route('admin.decks.cards.destroy', [$deck, $card]).'"', false)
+            ->assertSee('role="dialog"', false);
+    }
+
     public function test_admin_can_create_update_and_delete_a_deck_without_history(): void
     {
         $admin = $this->admin();

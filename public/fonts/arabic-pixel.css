@@ -1,0 +1,8 @@
+@font-face {
+    font-family: 'Arabic Pixel';
+    src: url('arabic-pixel/arabic-pixel-font.otf') format('opentype');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}

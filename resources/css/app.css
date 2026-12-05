@@ -2,6 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+* {
+    scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+    display: none;
+}
+
 .pixel-dashboard {
     background-color: #0a0c12;
     background-image: linear-gradient(#1a1f2e 1px, transparent 1px), linear-gradient(90deg, #1a1f2e 1px, transparent 1px);
@@ -62,6 +70,33 @@
     outline-offset: 3px;
 }
 
+@media (max-width: 639px) {
+    .pixel-mobile-menu {
+        position: absolute;
+        top: 100%;
+        inset-inline-end: 1rem;
+        width: min(18rem, calc(100vw - 2rem));
+        max-height: calc(100vh - 5rem);
+        overflow-y: auto;
+        background: #0c0e16;
+        border: 3px solid #6b4c2c;
+        box-shadow: 6px 6px 0 #1f1408;
+    }
+
+    .pixel-mobile-menu-content {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 1rem;
+        overflow-wrap: anywhere;
+    }
+
+    .pixel-mobile-menu-content > .pixel-form-button,
+    .pixel-mobile-logout .pixel-form-button {
+        width: 100%;
+    }
+}
+
 .pixel-dashboard-header {
     background: #10131d;
     border-bottom: 3px solid #6b4c2c;
@@ -69,7 +104,7 @@
 
 .pixel-dashboard-title {
     color: #ffcc77;
-    font-family: 'Pixelify Sans', 'Courier New', monospace;
+    font-family: 'Arabic Pixel', 'Pixelify Sans', 'Courier New', monospace;
     font-size: clamp(1.5rem, 3vw, 2rem);
     font-weight: 700;
     text-shadow: 3px 3px #6b4c2c;
@@ -105,7 +140,7 @@
     background: #151922;
     border: 2px solid #6b4c2c;
     color: #ffcc77;
-    font-family: 'Pixelify Sans', 'Courier New', monospace;
+    font-family: 'Arabic Pixel', 'Pixelify Sans', 'Courier New', monospace;
     font-size: 1.1rem;
     font-weight: 700;
 }
@@ -161,7 +196,7 @@
 
 .pixel-dashboard-stat-value {
     color: #2ecc71;
-    font-family: 'Pixelify Sans', 'Courier New', monospace;
+    font-family: 'Arabic Pixel', 'Pixelify Sans', 'Courier New', monospace;
     font-size: 2.5rem;
     font-weight: 700;
     line-height: 1.2;
@@ -217,7 +252,7 @@
 
 .pixel-brand {
     color: #ffcc77;
-    font-family: 'Pixelify Sans', 'Courier New', monospace;
+    font-family: 'Arabic Pixel', 'Pixelify Sans', 'Courier New', monospace;
     font-size: 1.15rem;
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -284,14 +319,80 @@
     justify-content: center;
 }
 
-.pixel-landing {
-    width: 100%;
-    max-width: 45rem;
+.pixel-home {
+    display: grid;
+    gap: 1.5rem;
+    width: min(100% - 2rem, 50rem);
+    margin-inline: auto;
+    padding-block: clamp(2rem, 5vw, 5rem);
+    font-family: 'Arabic Pixel', 'Pixelify Sans', 'Courier New', monospace;
 }
 
-.pixel-landing-copy {
+.pixel-home-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    background: #0c0e16;
+    border: 3px solid #6b4c2c;
+    box-shadow: 5px 5px 0 #1f1408;
+}
+
+.pixel-home-sections {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.pixel-home-panel {
+    display: grid;
+    gap: 1rem;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    color: #c8e6d0;
+    background: #0c0e16;
+    border: 3px solid #6b4c2c;
+    box-shadow: 5px 5px 0 #1f1408;
+    line-height: 1.6;
+}
+
+.pixel-home-panel h2 {
     color: #b8ffd0;
-    font-size: 1.125rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.pixel-home-hero,
+.pixel-home-ready {
+    text-align: center;
+}
+
+.pixel-home-subtitle {
+    color: #b8ffd0;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+.pixel-home-steps {
+    display: grid;
+    gap: 0.35rem;
+    list-style: decimal;
+    padding-inline-start: 1.5rem;
+}
+
+.pixel-home-modes {
+    display: grid;
+    gap: 0.65rem;
+}
+
+.pixel-home-modes strong {
+    color: #7eff9a;
+    text-transform: uppercase;
+}
+
+.pixel-home-ready .pixel-dashboard-actions {
+    justify-content: center;
 }
 
 .pixel-form-input {

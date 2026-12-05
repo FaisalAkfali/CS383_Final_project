@@ -8,7 +8,7 @@
             </div>
             @if (session('status')) <p role="status" class="text-green-700">{{ session('status') }}</p> @endif
             @foreach ($errors->all() as $error) <p role="alert" class="text-red-700">{{ $error }}</p> @endforeach
-            <div class="overflow-x-auto">
+            <div class="overflow-x-auto" role="region" aria-label="{{ __('Manage users') }}" tabindex="0">
                 <table class="pixel-data-table">
                     <thead><tr><th scope="col">{{ __('Name') }}</th><th scope="col">{{ __('Email') }}</th><th scope="col">{{ __('Roles') }}</th><th scope="col">{{ __('Actions') }}</th></tr></thead>
                     <tbody>
@@ -17,9 +17,7 @@
                             <td class="py-3">{{ $account->name }}</td><td>{{ $account->email }}</td><td>{{ $account->roles->map(fn ($role) => __(ucfirst($role->name)))->join(', ') }}</td>
                             <td><div class="flex flex-wrap items-center gap-3">
                                 <a class="pixel-form-button" href="{{ route('admin.users.edit', $account) }}">{{ __('Edit') }}</a>
-                                <form method="POST" action="{{ route('admin.users.destroy', $account) }}" onsubmit="return confirm({{ Js::from(__('Delete this user?')) }})">
-                                    @csrf @method('DELETE') <button type="submit" class="pixel-form-button pixel-form-button-danger">{{ __('Delete') }}</button>
-                                </form>
+                                <button type="button" class="pixel-form-button pixel-form-button-danger" data-delete-action="{{ route('admin.users.destroy', $account) }}" x-data x-on:click="$dispatch('confirm-delete', { action: $el.dataset.deleteAction })">{{ __('Delete') }}</button>
                             </div></td>
                         </tr>
                     @empty
@@ -31,4 +29,5 @@
             {{ $users->links() }}
         </div>
     </div>
+    <x-delete-confirmation :message="__('Delete this user?')" />
 </x-app-layout>

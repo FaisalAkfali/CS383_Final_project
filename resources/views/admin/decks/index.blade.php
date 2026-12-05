@@ -8,7 +8,7 @@
             </div>
             @if (session('status')) <p role="status" class="text-green-700">{{ session('status') }}</p> @endif
             @foreach ($errors->all() as $error) <p role="alert" class="text-red-700">{{ $error }}</p> @endforeach
-            <div class="overflow-x-auto">
+            <div class="overflow-x-auto" role="region" aria-label="{{ __('Manage decks') }}" tabindex="0">
                 <table class="pixel-data-table">
                     <thead><tr><th scope="col">{{ __('Name') }}</th><th scope="col">{{ __('Category') }}</th><th scope="col">{{ __('Difficulty') }}</th><th scope="col">{{ __('Pairs') }}</th><th scope="col">{{ __('Games') }}</th><th scope="col">{{ __('Status') }}</th><th scope="col">{{ __('Actions') }}</th></tr></thead>
                     <tbody>
@@ -20,10 +20,7 @@
                                 <div class="flex flex-wrap items-center gap-3">
                                     <a class="pixel-form-button" href="{{ route('admin.decks.cards.index', $deck) }}">{{ __('Cards') }}</a>
                                     <a class="pixel-form-button" href="{{ route('admin.decks.edit', $deck) }}">{{ __('Edit') }}</a>
-                                    <form method="POST" action="{{ route('admin.decks.destroy', $deck) }}" onsubmit="return confirm({{ Js::from(__('Delete this deck?')) }})">
-                                        @csrf @method('DELETE')
-                                        <button class="pixel-form-button pixel-form-button-danger" type="submit">{{ __('Delete') }}</button>
-                                    </form>
+                                    <button type="button" class="pixel-form-button pixel-form-button-danger" data-delete-action="{{ route('admin.decks.destroy', $deck) }}" x-data x-on:click="$dispatch('confirm-delete', { action: $el.dataset.deleteAction })">{{ __('Delete') }}</button>
                                 </div>
                             </td>
                         </tr>
@@ -36,4 +33,5 @@
             {{ $decks->links() }}
         </div>
     </div>
+    <x-delete-confirmation :message="__('Delete this deck?')" />
 </x-app-layout>

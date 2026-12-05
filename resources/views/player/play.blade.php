@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
+<html class="game-page" lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +7,7 @@
     <title>Pixel Memory | {{ auth()->user()?->name ?? __('Guest') }}</title>
     <!-- Load your original CSS via Laravel asset helper -->
     <link rel="stylesheet" href="{{ asset('game/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('fonts/arabic-pixel.css') }}">
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
 <body>
@@ -15,21 +16,24 @@
     <!-- Game Header -->
     <div class="game-toolbar" id="gameToolbar" inert>
         <div class="game-header">
-            <span>{{ auth()->user()?->name ?? __('Guest') }}</span>
-            <x-language-switcher button-class="reset-btn" />
+            <button type="button" class="reset-btn game-nav-toggle" id="gameNavToggle" aria-label="{{ __('Account and language') }}" aria-expanded="false" aria-controls="gameNav">☰</button>
+            <div class="game-nav" id="gameNav">
+                <span>{{ auth()->user()?->name ?? __('Guest') }}</span>
+                <x-language-switcher button-class="reset-btn" />
+                @auth
+                <a href="{{ route('dashboard') }}" class="reset-btn">{{ __('Dashboard') }}</a>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="reset-btn">{{ __('Log Out') }}</button>
+                </form>
+                @else
+                <a href="{{ route('login') }}" class="reset-btn">{{ __('Log in') }}</a>
+                <a href="{{ route('register') }}" class="reset-btn">{{ __('Register') }}</a>
+                @endauth
+            </div>
             @if (auth()->user()?->hasAnyRole(['admin', 'player']))
             <button id="saveScoreBtn" class="reset-btn">{{ __('Save score') }}</button>
             @endif
-            @auth
-            <a href="{{ route('dashboard') }}" class="reset-btn">{{ __('Dashboard') }}</a>
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button type="submit" class="reset-btn">{{ __('Log Out') }}</button>
-            </form>
-            @else
-            <a href="{{ route('login') }}" class="reset-btn">{{ __('Log in') }}</a>
-            <a href="{{ route('register') }}" class="reset-btn">{{ __('Register') }}</a>
-            @endauth
         </div>
         <div class="game-panel">
             <div class="stat-box" aria-live="polite">{{ __('Matches') }} <span dir="ltr"><span id="matchCounter">0</span> / <span id="totalPairs">12</span></span></div>

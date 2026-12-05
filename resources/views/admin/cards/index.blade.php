@@ -9,7 +9,7 @@
             <p>{{ __('Each card below creates one matching pair in the game.') }}</p>
             @if (session('status')) <p role="status" class="text-green-700">{{ session('status') }}</p> @endif
             @foreach ($errors->all() as $error) <p role="alert" class="text-red-700">{{ $error }}</p> @endforeach
-            <div class="overflow-x-auto">
+            <div class="overflow-x-auto" role="region" aria-label="{{ __('Cards') }}" tabindex="0">
                 <table class="pixel-data-table">
                     <thead><tr><th scope="col">{{ __('Image') }}</th><th scope="col">{{ __('Label') }}</th><th scope="col">{{ __('Pair ID') }}</th><th scope="col">{{ __('Actions') }}</th></tr></thead>
                     <tbody>
@@ -19,9 +19,7 @@
                             <td>{{ $card->label }}</td><td>{{ $card->pair_id }}</td>
                             <td><div class="flex flex-wrap items-center gap-3">
                                 <a class="pixel-form-button" href="{{ route('admin.decks.cards.edit', [$deck, $card]) }}">{{ __('Edit') }}</a>
-                                <form method="POST" action="{{ route('admin.decks.cards.destroy', [$deck, $card]) }}" onsubmit="return confirm({{ Js::from(__('Delete this card pair?')) }})">
-                                    @csrf @method('DELETE') <button type="submit" class="pixel-form-button pixel-form-button-danger">{{ __('Delete') }}</button>
-                                </form>
+                                <button type="button" class="pixel-form-button pixel-form-button-danger" data-delete-action="{{ route('admin.decks.cards.destroy', [$deck, $card]) }}" x-data x-on:click="$dispatch('confirm-delete', { action: $el.dataset.deleteAction })">{{ __('Delete') }}</button>
                             </div></td>
                         </tr>
                     @empty
@@ -33,4 +31,5 @@
             {{ $cards->links() }}
         </div>
     </div>
+    <x-delete-confirmation :message="__('Delete this card pair?')" />
 </x-app-layout>
